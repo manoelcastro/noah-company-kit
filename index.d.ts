@@ -67,6 +67,8 @@ export interface PublishedCompanyPage {
   items: Array<{
     productId: string;
     revision: number;
+    /** Current public catalog presentation; use as fallback, never as a media license. */
+    catalog?: { name: string; imageUrl: string | null; brand: string | null; category: string | null } | null;
     content: {
       title: string;
       description: string;

@@ -15,13 +15,17 @@ Preencha este arquivo no repositório da página antes de iniciar a integração
 | Origem Noah para produção | PENDENTE |
 | URL HTTPS definitiva da página | PENDENTE |
 | Hospedagem e configuração de `frame-ancestors` | PENDENTE |
-| Versão fixa do SDK | `@noah/company-web@0.6.0` |
+| Versão fixa do SDK | PENDENTE — preencher a partir do `package.json` da revisão instalada |
 | Formato da vitrine | PENDENTE |
 | Fonte atual do conteúdo (ex.: `DEMO`, `COMPANY_CATALOG`, `CMS_PUBLISHED`, `MIXED`) | PENDENTE |
 | Compra atual (ex.: `QUOTE_ONLY`, `EXISTING_CHECKOUT`, `NOAH_CHECKOUT`) | PENDENTE |
 | Data e evidência do teste direto/incorporado | PENDENTE |
 
-Leia a versão do SDK do `package.json` da revisão obtida e atualize o valor acima quando instalar. A origem de QA é uma sugestão inicial: confirme o ambiente solicitado. Slug, claim e capacidades devem ser verificados no Noah. Não preencha valores presumidos para declarar a integração concluída.
+Leia a versão do SDK do `package.json` da revisão obtida e substitua o valor
+`PENDENTE` no momento da instalação. Não copie uma versão do exemplo ou de uma
+instalação anterior. A origem de QA é uma sugestão inicial: confirme o ambiente
+solicitado. Slug, claim e capacidades devem ser verificados no Noah. Não
+preencha valores presumidos para declarar a integração concluída.
 
 Use este registro também na retomada: anote a última verificação de atualização do kit, as mudanças aplicadas e os testes afetados. Instruções novas não atualizam automaticamente o SDK de uma página já publicada.
 

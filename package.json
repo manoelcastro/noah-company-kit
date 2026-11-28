@@ -1,6 +1,6 @@
 {
   "name": "@noah/company-web",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "private": true,
   "type": "module",
   "exports": {
@@ -14,6 +14,18 @@
     "test:retail-pickup": "node --test test/retail-pickup.test.mjs",
     "test:browser": "node test/browser.mjs",
     "build:retail-pickup": "node starter/retail-pickup/build.mjs"
+  },
+  "files": [
+    "README.md",
+    "INSTALL.md",
+    "index.js",
+    "index.d.ts",
+    "skills",
+    "starter",
+    "test"
+  ],
+  "devDependencies": {
+    "playwright": "1.65.1"
   },
   "engines": {
     "node": ">=20"
