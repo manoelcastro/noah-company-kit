@@ -145,15 +145,17 @@ test('builder creates deterministic package and keeps current SDK byte-identical
   const directory = await temporaryDirectory(t);
   const first = path.join(directory, 'first');
   const second = path.join(directory, 'second');
+  const packageDocument = await json(path.join(ROOT, 'package.json'));
+  const sdkFile = `noah-company.v${packageDocument.version}.js`;
   await buildRetailPickup({ manifestPath: EXAMPLE, outputDirectory: first });
   await buildRetailPickup({ manifestPath: EXAMPLE, outputDirectory: second });
   assert.deepEqual(await snapshot(first), await snapshot(second));
   assert.deepEqual(Object.keys(await snapshot(first)), [
-    'app.js', 'assets/noah-company.v0.6.1.js', 'index.html', 'package.json', 'styles.css',
+    'app.js', `assets/${sdkFile}`, 'index.html', 'package.json', 'styles.css',
     'template-installation.json', 'template-installation.v1.schema.json',
   ]);
   assert.deepEqual(
-    await readFile(path.join(first, 'assets', 'noah-company.v0.6.1.js')),
+    await readFile(path.join(first, 'assets', sdkFile)),
     await readFile(path.join(ROOT, 'index.js')),
   );
   assert.deepEqual(await readFile(path.join(first, 'template-installation.v1.schema.json')), await readFile(SCHEMA));

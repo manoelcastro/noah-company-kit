@@ -1,4 +1,4 @@
-# SDK de páginas empresariais do Noah (piloto 0.6.1)
+# SDK de páginas empresariais do Noah (piloto 0.6.2)
 
 Pacote sem dependências para páginas feitas pela própria empresa ou por um agente de desenvolvimento. **A mesma página funciona no domínio da empresa e incorporada no Noah.** `createNoahCompanyClient()` oferece uma interface única: no Noah usa a ponte de mensagens; no domínio próprio consulta a API pública por HTTPS, sem cookie ou token. O catálogo recebido é uma projeção pública dos produtos observados daquela empresa.
 
@@ -26,9 +26,9 @@ Siga [`INSTALL.md`](INSTALL.md) para obter a revisão atual verificada do reposi
 npm install --save-exact 'https://github.com/manoelcastro/noah-company-kit/archive/SHA_COMPLETO.tar.gz'
 ```
 
-Como alternativa offline, entregue o arquivo `noah-company-web-0.6.1.tgz` gerado por `npm pack` e instale com `npm install --save ./noah-company-web-0.6.1.tgz`, mantendo o arquivo no projeto e registrando sua origem/revisão. O pacote inclui o SDK, a skill e os templates.
+Como alternativa offline, entregue o arquivo `noah-company-web-0.6.2.tgz` gerado por `npm pack` e instale com `npm install --save ./noah-company-web-0.6.2.tgz`, mantendo o arquivo no projeto e registrando sua origem/revisão. O pacote inclui o SDK, a skill e os templates.
 
-O kit é distribuído por Git e arquivo `.tgz`; `private: true` impede publicação acidental no registro npm e não impede instalar pelo repositório. Para uma página estática sem bundler, copie **o arquivo ESM versionado sem alterá-lo** para `dist/js/noah-company.v0.6.1.js` e importe com caminho relativo. Se houver PWA, inclua o arquivo no cache do shell e incremente a versão do service worker.
+O kit é distribuído por Git e arquivo `.tgz`; `private: true` impede publicação acidental no registro npm e não impede instalar pelo repositório. Para uma página estática sem bundler, copie **o arquivo ESM versionado sem alterá-lo** para `dist/js/noah-company.v0.6.2.js` e importe com caminho relativo. Se houver PWA, inclua o arquivo no cache do shell e incremente a versão do service worker.
 
 Os controles da empresa e do produto usam o símbolo preenchido do Noah. Na
 página incorporada, os controles acompanham o tema informado pelo host. No
@@ -38,8 +38,8 @@ domínio independente, acompanham o esquema claro ou escuro do dispositivo.
 
 ```js
 // Com bundler: from '@noah/company-web'.
-// Em uma página estática: from './noah-company.v0.6.1.js'.
-import { createNoahCompanyClient } from './noah-company.v0.6.1.js';
+// Em uma página estática: from './noah-company.v0.6.2.js'.
+import { createNoahCompanyClient } from './noah-company.v0.6.2.js';
 
 const noah = createNoahCompanyClient({
   noahOrigin: 'https://dev.noahero.com',
@@ -158,6 +158,22 @@ Na VPS, configure o mesmo **cabeçalho de resposta** no servidor web. Após publ
 | `onTheme()` | ponte quando incorporado | claro, escuro ou sistema |
 
 `observedUnitPrice` indica preço fiscal histórico. A disponibilidade devolvida é `NOT_CONFIRMED`. O endpoint `GET /api/catalog/companies/{slug}/showcase` fornece a revisão publicada de cada produto com título, descrição, categorias, coleções e mídia. Renderize os campos de texto como texto e use `productId` para vínculos explícitos. A leitura exige o backend desta frente, usa CORS sem credenciais e revalida a publicação. Para editar, o agente externo usa OAuth/MCP com os escopos `noah:company:read`, `noah:company:write` e `noah:company:confirm` conforme a operação.
+
+Na evolução `NEXT-COMPANY-CATALOG-02`, a resposta do showcase também oferece
+`items[].catalog` anulável com nome/imagem/marca/categoria da projeção pública
+vigente. Use `item.content.media[0]?.url ?? item.catalog?.imageUrl` para a imagem:
+o conteúdo da empresa prevalece e a imagem herdada continua separada de uma
+declaração de licença editorial. Nunca invente licença “AllHere”. Overrides de
+texto são versionados pela empresa; metadados privados da base não fazem parte
+do SDK. Conteúdo herdado cuja base tenha sido retirada exige revisão no CMS.
+
+Agentes empresariais autorizados podem usar `company_catalog_preview_import`
+(CSV/XLSX/ROWS) e `company_catalog_apply_import` (proposta/confirmar) para salvar
+lotes de rascunhos. `company_cms_list_candidates` e `company_cms_get_defaults`
+preparam produtos observados da própria empresa; os escritores CMS mantêm seu
+`productId`. A publicação continua separada. Essas ferramentas dependem da
+release correspondente no ambiente: consultar `tools/list` antes de anunciar
+suporte. Preço/estoque/checkout permanecem com a aplicação comercial/Shop.
 
 ## Checkout no contrato do SDK
 
